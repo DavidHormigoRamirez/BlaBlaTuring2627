@@ -35,7 +35,7 @@ class User(AbstractUser):
     user_type = models.CharField(max_length=2, choices=USER_TYPE,default="ST")
 
     def __str__(self):
-        return self.email
+        return self.first_name,self.last_name
 
 
 class Administration:
