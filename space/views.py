@@ -1,10 +1,11 @@
-from django.views.generic.list import ListView
-from .models import ParkingZone, SpaceAvailability
+from django.views.generic import ListView, DetailView
+from .models import ParkingZone
 
 
 class ParkingZoneListView(ListView):
     model = ParkingZone
 
 
-class SpaceAvailabilityListView(ListView):
-    model = SpaceAvailability
+class SpaceAvailabilityDetailView(DetailView):
+    model = ParkingZone
+    template_name = 'space/spaceavailability_detail.html'

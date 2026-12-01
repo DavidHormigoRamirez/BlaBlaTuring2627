@@ -1,13 +1,37 @@
-<h1>Parking Zones</h1>
 
-<ul>
-{% for zone in object_list %}
-    <li>
-        {{ zone.zone_type }} |
-        {{ zone.number_of_spaces }} |
-        {{ zone.description }}
-    </li>
-{% empty %}
-    <li>No parking zones yet.</li>
-{% endfor %}
-</ul>
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="title">Parking Zones</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Zone Type</th>
+            <th>Total Spaces</th>
+            <th>Description</th>
+            <th>Availability</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for zone in object_list %}
+        <tr>
+            <td>{{ zone.zone_type }}</td>
+            <td>{{ zone.number_of_spaces }}</td>
+            <td>{{ zone.description }}</td>
+            <td>
+                <a class="button is-link"
+                   href="{% url 'space-availability-detail' zone.pk %}">
+                    View Availability
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No parking zones yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

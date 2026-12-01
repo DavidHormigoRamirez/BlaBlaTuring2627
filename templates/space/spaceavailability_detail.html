@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="title">Space Availability: {{ object.zone_type }}</h1>
+
+<a href="{% url 'parking-zone-list' %}" class="button is-link">
+    Back to Parking Zones
+</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Free Spaces</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in object.spaceavailability_set.all %}
+        <tr>
+            <td>{{ item.start_time|time:"H:i" }}</td>
+            <td>{{ item.end_time|time:"H:i" }}</td>
+            <td>{{ item.free_spaces }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No availability records yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
