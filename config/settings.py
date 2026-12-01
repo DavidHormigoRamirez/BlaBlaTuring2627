@@ -32,7 +32,7 @@ AUTH_USER_MODEL="user.User"
 
 # Application definition
 INSTALLED_APPS = [
-    'vehicles.apps.VehiclesConfig',
+    #'vehicles.apps.VehiclesConfig',
     'bookings.apps.BookingsConfig',
     'incidents.apps.IncidentsConfig',
     'space.apps.SpaceConfig',
