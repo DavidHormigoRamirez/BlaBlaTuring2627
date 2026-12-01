@@ -6,6 +6,8 @@
     <li>
          <a href="{% url 'user_detail' user.id %}">
             {{ user.email }}
+            {{ user.first_name }}
+            {{ user.last_name }}
          </a>
     </li>
 {% empty %}
