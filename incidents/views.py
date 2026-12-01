@@ -1,7 +1,8 @@
 from django.shortcuts import render
 from .models import Incident
 from django.views.generic.list import ListView
-# Create your views here.
+from django.views.generic.detail import DetailView
+
 
 def index(request):
     pass
