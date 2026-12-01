@@ -1,7 +1,5 @@
-from django.shortcuts import render
-from django.views.generic import DetailView
+from django.views.generic import ListView, DetailView
 from .models import Vehicle
-from django.views.generic.list import ListView
 
 # Create your views here.
 

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="title">{{ object.id }} - {{ object.zone.zone_type }}</h1>
+
+<h2>Start time: {{ object.start_time }}</h2>
+
+<h2>End time: {{ object.end_time }}</h2>
+
+<h2>Free spaces: {{ object.free_spaces }}</h2>
+
+<a href="{% url 'space-availability-list' %}">Volver a la lista</a>
+
+{% endblock %}
