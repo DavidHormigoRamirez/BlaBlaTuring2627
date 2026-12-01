@@ -3,5 +3,5 @@ from .views import VehicleListView, VehicleDetailView
 
 urlpatterns = [
     path('', VehicleListView.as_view(), name='vehicle_list'),
-    path('<int:pk>/', VehicleDetailView.as_view(),name='vehicle-detail'),
+    path('<int:pk>/', VehicleDetailView.as_view(),name='vehicle_detail'),
 ]
