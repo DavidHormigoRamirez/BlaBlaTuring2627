@@ -1,14 +1,19 @@
-<h1>Space Availability</h1>
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="title">Space Availability</h1>
 
 <ul>
-{% for availability in object_list %}
+{% for space_availability in object_list %}
     <li>
-        {{ availability.zone.zone_type }} |
-        {{ availability.start_time }} |
-        {{ availability.end_time }} |
-        {{ availability.free_spaces }}
+        <a href="{% url 'space-availability-detail' space_availability.id %}">{{ space_availability.id }}</a>
+        - {{ space_availability.zone.zone_type }}
+        - {{ space_availability.start_time }}
+        - {{ space_availability.end_time }}
     </li>
 {% empty %}
-    <li>No space availability yet.</li>
+    <li>No space availability yet. Thanks :)</li>
 {% endfor %}
 </ul>
+
+{% endblock %}
