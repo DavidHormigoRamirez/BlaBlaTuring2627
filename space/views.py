@@ -6,21 +6,21 @@ from .models import ParkingZone, SpaceAvailability
 
 # Create your views here.
 
-class ParkingZonesListView(ListView):
+class ParkingZoneListView(ListView):
     model = ParkingZone
     template_name = 'Space/parking_zone_list.html'
 
 
-class ParkingZonesDetailView(DetailView):
+class ParkingZoneDetailView(DetailView):
     model = ParkingZone
     template_name = 'Space/parking_zone_detail.html'
 
 
-class SpaceAvailabilitiesListView(ListView):
+class SpaceAvailabilityListView(ListView):
     model = SpaceAvailability
     template_name = 'Space/space_availability_list.html'
 
 
-class SpaceAvailabilitiesDetailView(DetailView):
+class SpaceAvailabilityDetailView(DetailView):
     model = SpaceAvailability
     template_name = 'Space/space_availability_detail.html'
