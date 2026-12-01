@@ -8,7 +8,7 @@
     </thead>
     <tbody>
         {% for route in object_list %}
-            <td>{{ route.description }}</td>
+            <td><a href="{% url 'route-detail' route.id %}">{{ route.description }}</a></td>
             {% if route.active %}
               <td>Active</td>
             {% else %}
