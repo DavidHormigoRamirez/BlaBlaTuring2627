@@ -23,7 +23,7 @@ urlpatterns = [
     path(route='',view=views.index,name="index"),
     path('admin/', admin.site.urls),
     path('routes/', include('routes.urls')),
-    path('bookings/', include('bookings.urls')),
+    path('booking/', include('bookings.urls')),
     path('incidents/', include('incidents.urls')),
     path('space/', include('space.urls')),
     path('user/', include('user.urls')),
