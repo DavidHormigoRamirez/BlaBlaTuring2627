@@ -14,5 +14,9 @@ class Route(models.Model):
     departure_time = models.TimeField()
     leave_time = models.TimeField(default=datetime.time(hour=15,minute=45))
 
+    def get_absolute_url(self):
+        from django.urls import reverse
+
+        return reverse("route-detail", kwargs={"pk": self.pk})
     def __str__(self):
         return self.description
