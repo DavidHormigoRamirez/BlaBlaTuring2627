@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="title">Vehicles</h1>
+    <ul>
+        {% for vehicle in object_list %}
+            <li>
+                <a href="{% url 'vehicle_detail' vehicle.pk %}">
+                    {{ vehicle.id }}
+                </a>
+                - {{ vehicle.subject }}
+            </li>
+        {% empty %}
+            <li>No vehicles yet</li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}
