@@ -2,6 +2,7 @@ from django.urls import reverse_lazy
 from django.views.generic import DeleteView
 from django.views.generic.edit import CreateView,UpdateView
 
+from .forms import RouteForm
 from .models import Route
 from django.views.generic.list import ListView
 from django.views.generic.detail import DetailView
@@ -16,7 +17,9 @@ class RouteDetailView(DetailView):
 
 class RouteCreateView(CreateView):
     model = Route
-    fields = ["description","owner","from_date"]
+    form_class = RouteForm
+    #fields = ["description","owner","from_date"]
+    success_url = reverse_lazy("route-list")
 
 class RouteUpdateView(UpdateView):
     model = Route

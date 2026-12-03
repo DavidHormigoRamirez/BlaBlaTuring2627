@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1 class="title">Routes</h1>
+    <a class="button is-primary" href="{% url 'route-create' %}">Crear ruta</a>
 <table class="table">
     <thead>
         <th>Description</th>
@@ -8,12 +9,14 @@
     </thead>
     <tbody>
         {% for route in object_list %}
+            <tr>
             <td><a href="{% url 'route-detail' route.id %}">{{ route.description }}</a></td>
             {% if route.active %}
               <td>Active</td>
             {% else %}
               <td>Inactive</td>
             {% endif %}
+            </tr>
             {% empty %}
             <td><h2 class="subtitle">No routes yet.</h2></td>
         {% endfor %}
