@@ -15,11 +15,12 @@ class BookingDetailView(DetailView):
 
 class BookingCreateView(CreateView):
     model = Booking
-    fields = ['user','route','active']
+    template_name = "bookings/booking_form.html"
+    fields = ['ReserveHour', 'user', 'route', 'active']
 
 class BookingUpdateView(UpdateView):
     model = Booking
-    fields = ['user','route','active']
+    fields = ['ReserveHour', 'user', 'route', 'active']
 
 class BookingDeleteView(DeleteView):
     model = Booking
