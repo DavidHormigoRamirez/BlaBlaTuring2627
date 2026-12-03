@@ -13,6 +13,9 @@
         <li>
             <a href="{% url 'user_update' user.pk %}" class="button">Edit user</a>
         </li>
+        <li>
+            <a href="{% url 'user_delete' user.pk %}" class="button">Delete user</a>
+        </li>
     {% empty %}
         <li>No user yet.</li>
     {% endfor %}
