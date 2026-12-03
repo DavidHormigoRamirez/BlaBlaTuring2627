@@ -1,6 +1,9 @@
 # bookings/views.py
 from django.urls import reverse_lazy
-from django.views.generic.list import ListView, CreateView, DetailView, UpdateView, DeleteView
+from django.views.generic.list import ListView
+from django.views.generic.detail import DetailView
+from django.views.generic.edit import UpdateView, DeleteView, CreateView
+
 from .models import Booking
 
 class BookingListView(ListView):
@@ -12,11 +15,12 @@ class BookingDetailView(DetailView):
 
 class BookingCreateView(CreateView):
     model = Booking
-    fields = ['user','route','active']
+    template_name = "bookings/booking_form.html"
+    fields = ['ReserveHour', 'user', 'route', 'active']
 
 class BookingUpdateView(UpdateView):
     model = Booking
-    fields = ['user','route','active']
+    fields = ['ReserveHour', 'user', 'route', 'active']
 
 class BookingDeleteView(DeleteView):
     model = Booking
