@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content%}
+
+<h1 class="title">Parking Zones</h1>
+
+<ul>
+{% for parking_zone in object_list %}
+    <li>
+        <a href="{% url 'parking-zone-detail' parking_zone.id %}">{{ parking_zone.id }}</a>
+        - {{ parking_zone.zone_type }}
+    </li>
+{% empty %}
+    <li>No parking zones yet. Thanks :)</li>
+{% endfor %}
+</ul>
+
+{% endblock %}

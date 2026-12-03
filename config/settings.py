@@ -32,11 +32,12 @@ AUTH_USER_MODEL="user.User"
 
 # Application definition
 INSTALLED_APPS = [
+    'vehicles.apps.VehiclesConfig',
     'bookings.apps.BookingsConfig',
     'incidents.apps.IncidentsConfig',
+    'space.apps.SpaceConfig',
     'routes.apps.RoutesConfig',
     'user.apps.UserConfig',
-    'gestion_espacios.apps.GestionEspaciosConfig',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

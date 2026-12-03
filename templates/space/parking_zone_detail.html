@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="title">{{ object.id }} is {{ object.zone_type }}</h1>
+
+<h2>Number of spaces: {{ object.number_of_spaces }}</h2>
+
+<h2>Description: {{ object.description }}</h2>
+
+<a href="{% url 'parking-zone-list' %}">Volver a la lista</a>
+
+{% endblock %}
