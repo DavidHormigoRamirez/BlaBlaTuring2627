@@ -2,7 +2,7 @@
 {% block content %}
 <form method="post">
     {% csrf_token %}
-    <p>¿Quieres borar el incidente "{{ object }}"?</p>
+    <p>¿Quieres borrar el incidente "{{ object }}"?</p>
     {{ form }}
     <input class="button" type="submit" value="Confirm">
 </form>
