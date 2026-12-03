@@ -22,7 +22,7 @@ from config import views
 urlpatterns = [
     path(route='',view=views.index,name="index"),
     path('admin/', admin.site.urls),
-    path('routes/', include('routes.urls')),
+    path('route/', include('routes.urls')),
     path('booking/', include('bookings.urls')),
     path('incident/', include('incidents.urls')),
     path('space/', include('space.urls')),
