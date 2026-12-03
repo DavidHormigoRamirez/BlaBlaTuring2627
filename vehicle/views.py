@@ -8,11 +8,11 @@ from .models import Vehicle
 
 class VehicleListView(ListView):
     model = Vehicle
-    template_name = 'vehicles/vehicle_list.html'
+   #template_name = 'vehicles/vehicle_list.html'
 
 class VehicleDetailView(DetailView):
     model = Vehicle
-    template_name = 'vehicles/vehicle_detail.html'
+    #template_name = 'vehicles/vehicle_detail.html'
 
 class VehicleListCreateView(CreateView):
     model = Vehicle
