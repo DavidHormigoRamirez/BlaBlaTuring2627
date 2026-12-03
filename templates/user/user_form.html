@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+    <form method="POST">
+        {% csrf_token %}
+
+        <h1 class="title">Create user</h1>
+
+        <label>Type user:</label>
+        <select name="user_type">
+            <option value="ST">Student</option>
+            <option value="TC">Teacher</option>
+            <option value="AD">Administration</option>
+        </select>
+
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" name="password" required>
+
+        <br><br>
+
+        <button class="button is-primary" type="submit">Create user</button>
+    </form>
+{% endblock %}
