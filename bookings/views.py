@@ -21,7 +21,8 @@ class BookingCreateView(CreateView):
 class BookingUpdateView(UpdateView):
     model = Booking
     fields = ['ReserveHour', 'user', 'route', 'active']
+    success_url = reverse_lazy("Booking-list")
 
 class BookingDeleteView(DeleteView):
     model = Booking
-    success_url = reverse_lazy("booking-list")
+    success_url = reverse_lazy("Booking-list")
