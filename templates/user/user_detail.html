@@ -1,9 +1,25 @@
-<h1>Detail User</h1>
+{% extends "base.html" %}
+{% block content %}
+    <h1 class="title">Detail User</h1>
 
- <div>
-     <p><strong>Email:</strong> {{ object.email }}</p>
-     <p><strong>Login:</strong> {{ object.last_login|date:"d/m/Y H:i"|default:"Never" }}</p>
-     <p><strong>Active:</strong> {{ object.is_active|yesno:"Yes,No" }}</p>
- </div>
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Email</th>
+                <td>{{ object.email }}</td>
+            </tr>
+            <tr>
+                <th>Login</th>
+                <td>{{ object.last_login|date:"d/m/Y H:i"|default:"Never" }}</td>
+            </tr>
+            <tr>
+                <th>Active</th>
+                <td>{{ object.is_active|yesno:"Yes,No" }}</td>
+            </tr>
+        </tbody>
+    </table>
 
-<a href="{% url 'user_list' %}">Back</a>
+    <a href="{% url 'user_list' %}" class="button">
+        Back
+    </a>
+{% endblock %}
