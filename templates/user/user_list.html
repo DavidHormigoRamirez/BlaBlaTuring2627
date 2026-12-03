@@ -2,16 +2,19 @@
 {% block content %}
 <h1 class="title">User</h1>
 <ul>
-{% for user in object_list %}
-    <li>
-         <a href="{% url 'user_detail' user.id %}">
-            {{ user.email }}
-            {{ user.first_name }}
-            {{ user.last_name }}
-         </a>
-    </li>
-{% empty %}
-    <li>No user yet.</li>
-{% endfor %}
+    {% for user in object_list %}
+        <li>
+             <a href="{% url 'user_detail' user.pk %}">
+                {{ user.email }}
+                {{ user.user_type }}
+             </a>
+        </li>
+
+        <li>
+            <a href="{% url 'user_update' user.pk %}" class="button">Edit user</a>
+        </li>
+    {% empty %}
+        <li>No user yet.</li>
+    {% endfor %}
 </ul>
 {% endblock %}
