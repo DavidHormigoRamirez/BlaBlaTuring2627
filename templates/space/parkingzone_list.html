@@ -1,17 +1,54 @@
-{% extends "base.html" %}
-{% block content%}
 
+{% extends "base.html" %}
+
+{% block content %}
 <h1 class="title">Parking Zones</h1>
 
-<ul>
-{% for parking_zone in object_list %}
-    <li>
-        <a href="{% url 'parking-zone-detail' parking_zone.id %}">{{ parking_zone.id }}</a>
-        - {{ parking_zone.zone_type }}
-    </li>
-{% empty %}
-    <li>No parking zones yet. Thanks :)</li>
-{% endfor %}
-</ul>
+<a href="/space/zone/create/" class="button is-success">
+    Create Zone
+</a>
 
+<a href="/space/availability/" class="button is-link">
+    View Availability
+</a>
+
+<br><br>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Zone Type</th>
+            <th>Total Spaces</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for zone in object_list %}
+        <tr>
+            <td>{{ zone.zone_type }}</td>
+            <td>{{ zone.number_of_spaces }}</td>
+            <td>{{ zone.description }}</td>
+            <td>
+                <a href="/space/zone/{{ zone.pk }}/update/"
+                   class="button is-warning">
+                    Update
+                </a>
+
+                <a href="/space/zone/{{ zone.pk }}/delete/"
+                   class="button is-danger">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">
+                No parking zones yet. Create your first zone!
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
 {% endblock %}
