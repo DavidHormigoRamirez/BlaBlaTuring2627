@@ -1,11 +1,56 @@
 {% extends "base.html" %}
 {% block content%}
-<h1 class="title"> The {{ object.id }} belong {{ object.subject }}</h1>
-<h2 class="title is-4">Description: {{ object.description }} </h2>
-<h2 class="title is-4">Severity: {{ object.severity }}</h2>
-<h2 class="title is-4">Status: {{ object.status }}</h2>
-<h2 class="title is-4">Creation date: {{ object.creation_date }}</h2>
-<h2 class="title is-4">Finish date: {{ object.finish_date }}</h2>
-<h2 class="title is-4">Sender: {{  object.sender }}</h2>
-<a href="{% url 'incident-list' %}"><button class="button is-primary is-large">Volver atras</button></a>
+<div class="columns">
+    <div class="column is-4 is-offset-5">
+        <div class="field">
+            <label class="label">ID</label>
+            <div class="control">
+                <input disabled class="input is-rounded is-info" type="text" placeholder="Text input" value="{{ object.id }}">
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">Subject</label>
+            <div class="control">
+                <input disabled class="input is-rounded is-info" type="text" placeholder="Text input" value="{{ object.subject }}">
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">Description</label>
+            <div class="control">
+                <input disabled class="input is-rounded is-info" type="text" placeholder="Text input" value="{{ object.description }}">
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">Severity</label>
+            <div class="control">
+                <input disabled class="input is-rounded is-info" type="text" placeholder="Text input" value="{{ object.severity }}">
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">Status</label>
+            <div class="control">
+                <input disabled class="input is-rounded is-info" type="text" placeholder="Text input" value="{{ object.status }}">
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">Creation date</label>
+            <div class="control">
+                <input disabled class="input is-rounded is-info" type="text" placeholder="Text input" value="{{ object.creation_date }}">
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">Finish date</label>
+            <div class="control">
+                <input disabled class="input is-rounded is-info" type="text" placeholder="Text input" value="{{ object.finish_date }}">
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">Sender</label>
+            <div class="control">
+                <input disabled class="input is-rounded is-info" type="text" placeholder="Text input" value="{{ object.sender }}">
+            </div>
+        </div>
+        <a href="{% url 'incident-list' %}"><button class="button is-primary is-medium">Volver atras</button></a>
+    </div>
+</div>
 {% endblock %}
