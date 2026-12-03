@@ -1,22 +1,30 @@
 {% extends "base.html" %}
 {% block content%}
-<h1 class="title">Incidents</h1>
-<table class="table">
-    <thead>
-        <th>ID</th>
-        <th>Subject</th>
-        <th>Sender</th>
-    </thead>
-    <tbody>
-        {% for incident in object_list %}
-        <tr>
-            <td> <a href="{% url 'incident-detail' incident.id %}">{{ incident.id }}</a> </td>
-            <td>{{ incident.subject }}</td>
-            <td>{{ incident.sender }}</td>
-        </tr>
-        {% empty %}
-            <td>No incidents yet. Thanks :)</td>
-            {% endfor %}
-    </tbody>
-</table>
+<div class="columns">
+    <div class="column is-4 is-offset-5">
+        <h1 class="title">Incidents</h1>
+        <table class="table">
+            <thead>
+                <th>ID</th>
+                <th>Subject</th>
+                <th>Sender</th>
+                <th colspan="2" style="text-align: center;">Actions</th>
+            </thead>
+            <tbody>
+                {% for incident in object_list %}
+                <tr>
+                    <td> <a href="{% url 'incident-detail' incident.id %}"><button class="button is-primary is-small">{{ incident.id }}</button></a> </td>
+                    <td>{{ incident.subject }}</td>
+                    <td>{{ incident.sender }}</td>
+                    <td><a href="{% url 'incident-create' incident.id %}"><button class="button is-primary is-small">Actualizar</button></a></td>
+                    <td><a href="{% url 'incident-delete' incident.id %}"><button class="button is-primary is-small">Borrar</button></a></td>
+                </tr>
+                {% empty %}
+                    <td>No incidents yet. Thanks :)</td>
+                    {% endfor %}
+            </tbody>
+        </table>
+        <a href="{% url 'incident-create' %}"><button class="button is-primary is-small">Crear Incidencia</button></a>
+    </div>
+</div>
 {% endblock %}
