@@ -5,26 +5,9 @@
 
         <h1 class="title">Delete user</h1>
 
-        <label>Type user:</label>
-        <select name="user_type">
-            <option value="ST">Student</option>
-            <option value="TC">Teacher</option>
-            <option value="AD">Administration</option>
-        </select>
+        <p>¿Confirm delete user {{ object.email }}?</p>
 
-        <br><br>
-
-        <label>Email:</label>
-        <input type="email" name="email" required>
-
-        <br><br>
-
-        <label>Password:</label>
-        <input type="password" name="password">
-
-        <br><br>
-
-        <button class="button is-primary" type="submit">Update user</button>
+        <button class="button is-danger" type="submit">Delete user</button>
         <a href="{% url 'user_list' %}" class="button">Back</a>
     </form>
 {% endblock %}
