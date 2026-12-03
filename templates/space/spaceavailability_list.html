@@ -1,19 +1,54 @@
-{% extends "base.html" %}
-{% block content %}
 
+{% extends "base.html" %}
+
+{% block content %}
 <h1 class="title">Space Availability</h1>
 
-<ul>
-{% for space_availability in object_list %}
-    <li>
-        <a href="{% url 'space-availability-detail' space_availability.id %}">{{ space_availability.id }}</a>
-        - {{ space_availability.zone.zone_type }}
-        - {{ space_availability.start_time }}
-        - {{ space_availability.end_time }}
-    </li>
-{% empty %}
-    <li>No space availability yet. Thanks :)</li>
-{% endfor %}
-</ul>
+<a href="{% url 'space-availability-create' %}" class="button is-success">
+    Create Availability
+</a>
 
+<a href="{% url 'parking-zone-list' %}" class="button is-link">
+    Back to Parking Zones
+</a>
+
+<br><br>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Zone</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Free Spaces</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in object_list %}
+        <tr>
+            <td>{{ item.zone.zone_type }}</td>
+            <td>{{ item.start_time|time:"H:i" }}</td>
+            <td>{{ item.end_time|time:"H:i" }}</td>
+            <td>{{ item.free_spaces }}</td>
+            <td>
+                <a href="{% url 'space-availability-update' item.pk %}"
+                   class="button is-warning">
+                    Update
+                </a>
+
+                <a href="{% url 'space-availability-delete' item.pk %}"
+                   class="button is-danger">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No availability records yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
 {% endblock %}
