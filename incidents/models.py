@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.db import models
 
 # Create your models here.
@@ -28,3 +30,9 @@ class Incident(models.Model):
 
     creation_date = models.DateTimeField(auto_now_add=True)
     finish_date = models.DateTimeField(null=True, blank=True)
+    def get_absolute_url(self):
+        from django.urls import reverse
+
+        return reverse("incident-detail", kwargs={'pk': self.pk})
+
+
