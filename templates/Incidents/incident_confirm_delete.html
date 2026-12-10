@@ -1,9 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
-<form method="post">
-    {% csrf_token %}
-    <p>¿Quieres borrar el incidente "{{ object }}"?</p>
-    {{ form }}
-    <input class="button" type="submit" value="Confirm">
-</form>
+<div class="columns">
+    <div class="column is-4 is-offset-5">
+        <form method="post">
+            {% csrf_token %}
+            <p>¿Quieres borrar el incidente "{{ object }}"?</p>
+            {{ form }}
+            <input class="button is-primary is-medium" type="submit" value="Confirm">
+        </form>
+        <br>
+        <a href="{% url 'incident-list' %}"><button class="button is-primary is-small">Volver atras</button></a>
+    <div/>
+<div/>
 {% endblock %}

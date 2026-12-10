@@ -1,8 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <input class="button" type="submit" value="Save">
-</form>
+<div class="columns">
+    <div class="column is-4 is-offset-5">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input class="button is-primary is-small" type="submit" value="Save">
+        </form>
+        <br>
+        <a href="{% url 'incident-list' %}"><button class="button is-primary is-small">Volver atras</button></a>
+    </div>
+</div>
 {% endblock %}
