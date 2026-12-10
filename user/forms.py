@@ -7,7 +7,7 @@ from user.models import User
 class CustomUserCreationForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
         model = User
-        fields = ("email","password","first_name","last_name")
+        fields = ("email","password","first_name","last_name","user_type",)
 
 class CustomUserChangeForm(forms.ModelForm):
     """A form for updating users. Includes all the fields on
@@ -19,4 +19,4 @@ class CustomUserChangeForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ("email", "password", "first_name","last_name")
+        fields = ("email", "password", "first_name","last_name","user_type",)

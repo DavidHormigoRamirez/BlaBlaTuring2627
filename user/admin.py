@@ -20,7 +20,7 @@ class CustomUserAdmin(UserAdmin):
             None,
             {
                 "classes": ["wide"],
-                "fields": ["email","first_name","last_name","password"],
+                "fields": ["email","first_name","last_name","user_type","password"],
             },
         ),
     ]
@@ -31,7 +31,7 @@ class CustomUserAdmin(UserAdmin):
             None,
             {
                 "classes": ["wide"],
-                "fields": ["email","first_name","last_name","password1", "password2"],
+                "fields": ["email","first_name","last_name","user_type","password1", "password2"],
             },
         ),
     ]
