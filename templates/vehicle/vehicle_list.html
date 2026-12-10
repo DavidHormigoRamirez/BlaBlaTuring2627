@@ -2,16 +2,19 @@
 {% block content %}
 
 <h1 class="title">Vehicles</h1>
+    <a class="button" href="{% url 'vehicle_create' %}">Add vehicle</a>
     <ul>
         {% for vehicle in object_list %}
             <li>
                 <a href="{% url 'vehicle_detail' vehicle.pk %}">
-                    {{ vehicle.id }}
+                    {{ vehicle.plate }}
                 </a>
-                - {{ vehicle.subject }}
+                - {{ vehicle.description }}
+                <a class="button" href="{% url 'vehicle_update' vehicle.pk %}">Edit</a>
+                <a class="button" href="{% url 'vehicle_delete' vehicle.pk %}">Delete</a>
             </li>
         {% empty %}
-            <li>No vehicles yet</li>
+            <li>No vehicles yet.</li>
         {% endfor %}
     </ul>
 
