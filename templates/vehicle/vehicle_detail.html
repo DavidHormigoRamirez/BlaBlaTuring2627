@@ -1,4 +1,7 @@
-<h1>{{ object.id }} is {{ object.subject }}</h1>
-<h2>Description: {{ object.description }} </h2>
-<h2>Plate: {{ object.plate }}</h2>
-<a href="{% url 'vehicle_list' %}">Volver a la lista</a>
+{% extends "base.html" %}
+{% block content %}
+<h1 class="title">Vehicles {{ object.plate }}</h1>
+<p>Descriptions: {{ object.description }}</p>
+<p>Plate: {{ object.plate }}</p>
+<a href="{% url 'vehicle_list' %}">Back to the list</a>
+{% endblock %}
