@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+
+<form method="post">
+    {% csrf_token %}
+    <p>Do you want to delete "{{ object.zone_type }}"?</p>
+    <p>All related availability records will also be deleted.</p>
+    {{ form }}
+    <input class="button" type="submit" value="Confirm">
+</form>
+
+{% endblock %}
