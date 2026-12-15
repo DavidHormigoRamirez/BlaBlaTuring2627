@@ -13,6 +13,9 @@ from .views import SpaceAvailabilityCreateView
 from .views import SpaceAvailabilityUpdateView
 from .views import SpaceAvailabilityDeleteView
 
+from .views import MyParkingZoneListView
+from .views import MyParkingZoneDetailView
+
 
 urlpatterns = [
     path('zone/', ParkingZoneListView.as_view(), name='parking-zone-list'),
@@ -26,4 +29,8 @@ urlpatterns = [
     path('availability/create/', SpaceAvailabilityCreateView.as_view(), name='space-availability-create'),
     path('availability/<int:pk>/update/', SpaceAvailabilityUpdateView.as_view(), name='space-availability-update'),
     path('availability/<int:pk>/delete/', SpaceAvailabilityDeleteView.as_view(), name='space-availability-delete'),
+
+    path('my-zones/', MyParkingZoneListView.as_view(), name='my-parking-zones'),
+    path('my-zones/<int:pk>/', MyParkingZoneDetailView.as_view(), name='my-parking-zone-detail'),
+
 ]

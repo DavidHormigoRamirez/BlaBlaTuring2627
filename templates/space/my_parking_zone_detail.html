@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="title">My Parking Zone Details</h1>
+
+<p><strong>Zone Type:</strong> {{ object.zone_type }}</p>
+<p><strong>Total Spaces:</strong> {{ object.number_of_spaces }}</p>
+<p><strong>Description:</strong> {{ object.description }}</p>
+
+<br>
+
+<a href="{% url 'my-parking-zones' %}" class="button is-link">
+    Back to My Parking Zones
+</a>
+{% endblock %}
