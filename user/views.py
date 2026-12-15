@@ -1,9 +1,13 @@
+from django.contrib.auth.views import LoginView
 from django.shortcuts import render
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, UpdateView, DeleteView
+from django.views.generic import CreateView, UpdateView, DeleteView, FormView
 from django.views.generic.detail import DetailView
-from .models import User
 from django.views.generic.list import ListView
+from .models import User
+from .form import UserRequestForm
+
+
 # Create your views here.
 
 
@@ -35,4 +39,15 @@ class UserDeleteView(DeleteView):
     model = User
     template_name = 'user/user_delete.html'
     fields = ['email', 'user_type']
+    success_url = reverse_lazy('user_list')
+
+class UserFormView(FormView):
+    model = User
+    template_name = 'user/user_clientform.html'
+    success_url = reverse_lazy('user_list')
+    form_class = UserRequestForm
+
+class UserAuthenticationView(LoginView):
+    model = User
+    template_name = 'registration/login.html'
     success_url = reverse_lazy('user_list')
