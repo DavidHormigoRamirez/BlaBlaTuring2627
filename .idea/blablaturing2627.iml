@@ -20,7 +20,4 @@
     <orderEntry type="jdk" jdkName="~\PycharmProjects\BlaBlaTuring2627\.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
-  <component name="TemplatesService">
-    <option name="TEMPLATE_CONFIGURATION" value="Django" />
-  </component>
 </module>

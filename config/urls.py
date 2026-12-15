@@ -28,4 +28,5 @@ urlpatterns = [
     path('space/', include('space.urls')),
     path('user/', include('user.urls')),
     path('vehicle/', include('vehicle.urls')),
+    path("accounts/", include("django.contrib.auth.urls"))
 ]

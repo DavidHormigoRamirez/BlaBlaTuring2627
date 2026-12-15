@@ -1,5 +1,6 @@
-from django.urls import path, include
-from .views import UserListView, UserDetailView, UserCreateView, UserUpdateView, UserDeleteView, UserFormView
+from django.urls import path
+from .views import UserListView, UserDetailView, UserCreateView, UserUpdateView, UserDeleteView, UserFormView, \
+    UserAuthenticationView
 
 urlpatterns = [
     path('', UserListView.as_view(),name='user_list'),
@@ -8,5 +9,5 @@ urlpatterns = [
     path("update/<int:pk>",UserUpdateView.as_view(),name='user_update'),
     path("delete/<int:pk>",UserDeleteView.as_view(),name='user_delete'),
     path('form/', UserFormView.as_view(),name='user_form'),
-    path("accounts/", include("django.contrib.auth.urls"))
+    path('login/', UserAuthenticationView.as_view(),name='login')
 ]
