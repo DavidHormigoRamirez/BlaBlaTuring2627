@@ -8,17 +8,15 @@ from django.views.generic.edit import UpdateView, DeleteView, CreateView
 import bookings
 from .models import Booking
 
-class MisBookingsMixin(LoginRequiredMixin):
+class MisBookingsListView(LoginRequiredMixin, ListView):
     model = Booking
+    template_name = "bookings/booking_list.html"
 
     def get_queryset(self):
-        return super().get_queryset().filter(user=self.request.user)
-    
+        return Booking.objects.filter(user=self.request.user)
 
-class BookingListView(ListView):
-    model = Booking
 
-class BookingDetailView(MisBookingsMixin, DetailView):
+class BookingDetailView(LoginRequiredMixin, DetailView):
     model = Booking
     template_name = "bookings/booking_detail.html"
 
@@ -29,11 +27,11 @@ class BookingCreateView(CreateView):
     success_url = reverse_lazy("Booking-list")
 
 
-class BookingUpdateView(MisBookingsMixin, UpdateView):
+class BookingUpdateView(LoginRequiredMixin, UpdateView):
     model = Booking
     fields = ['ReserveHour', 'user', 'route', 'active']
     success_url = reverse_lazy("Booking-list")
 
-class BookingDeleteView(MisBookingsMixin, DeleteView):
+class BookingDeleteView(LoginRequiredMixin, DeleteView):
     model = Booking
     success_url = reverse_lazy("Booking-list")
