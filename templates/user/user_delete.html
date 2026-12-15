@@ -3,11 +3,11 @@
     <form method="POST">
         {% csrf_token %}
 
-        <h1 class="title">Delete user</h1>
+        <h1 class="title is-2">Delete user</h1>
 
         <p>¿Confirm delete user {{ object.email }}?</p>
 
-        <button class="button is-danger" type="submit">Delete user</button>
-        <a href="{% url 'user_list' %}" class="button">Back</a>
+        <button class="button is-danger is-small" type="submit">Delete</button>
+        <a href="{% url 'user_list' %}" class="button is-link is-small">Back</a>
     </form>
 {% endblock %}

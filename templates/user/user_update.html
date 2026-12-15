@@ -3,7 +3,7 @@
     <form method="POST">
         {% csrf_token %}
 
-        <h1 class="title">Create user</h1>
+        <h1 class="title">Update user</h1>
 
         <label>Type user:</label>
         <select name="user_type">
@@ -24,7 +24,7 @@
 
         <br><br>
 
-        <button class="button is-primary" type="submit">Update user</button>
-        <a href="{% url 'user_list' %}" class="button">Back</a>
+        <button class="button is-primary is-small" type="submit">Update</button>
+        <a href="{% url 'user_list' %}" class="button is-link is-small">Back</a>
     </form>
 {% endblock %}
